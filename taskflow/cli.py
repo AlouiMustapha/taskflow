@@ -39,5 +39,6 @@ def main(argv=None):
         save_tasks(data)
         print(f"Tâche #{args.id} terminée")
 
+
 if __name__ == "__main__":
     main()
