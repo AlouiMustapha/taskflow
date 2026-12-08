@@ -1,5 +1,4 @@
 import argparse
-
 from taskflow import tasks as tk
 from taskflow.storage import load_tasks, save_tasks
 
@@ -22,13 +21,15 @@ def build_parser():
     p_del = sub.add_parser("delete", help="supprimer une tâche")
     p_del.add_argument("id", type=int)
 
+    p_search = sub.add_parser("search", help="chercher par mot-clé")
+    p_search.add_argument("keyword")
+
     return parser
 
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
     data = load_tasks()
-
     if args.command == "add":
         task = tk.add_task(data, args.title, args.priority)
         save_tasks(data)
@@ -45,6 +46,9 @@ def main(argv=None):
         tk.delete_task(data, args.id)
         save_tasks(data)
         print(f"Tâche #{args.id} supprimée")
+    elif args.command == "search":
+        for t in tk.search_tasks(data, args.keyword):
+            print(f"#{t['id']} {t['title']}")
 
 
 if __name__ == "__main__":
