@@ -24,6 +24,9 @@ def build_parser():
     p_search = sub.add_parser("search", help="chercher par mot-clé")
     p_search.add_argument("keyword")
 
+    
+    sub.add_parser("stats", help="afficher les statistiques")
+    
     return parser
 
 
@@ -49,6 +52,9 @@ def main(argv=None):
     elif args.command == "search":
         for t in tk.search_tasks(data, args.keyword):
             print(f"#{t['id']} {t['title']}")
+    elif args.command == "stats":
+        s = tk.stats(data)
+        print(f"Total : {s['total']} | Terminées : {s['done']} | Restantes : {s['pending']}")
 
 
 if __name__ == "__main__":
